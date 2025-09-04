@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty Slideshow</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-shadow: 2px 2px #000;
+        }
+
+        button {
+            background-color: #00ff99;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3em;
+            cursor: pointer;
+            border-radius: 12px;
+            margin: 10px;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(0,255,153,0.4);
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #00cc77;
+            box-shadow: 0 8px 20px rgba(0,204,119,0.6);
+        }
+
+        img {
+            max-width: 80%;
+            max-height: 70%;
+            border: 5px solid #00ff99;
+            border-radius: 15px;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            margin-bottom: 15px;
+        }
+
+        img.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rick and Morty Slideshow</h1>
+    <img id="slideImage" src="" alt="Rick and Morty">
+    <div>
+        <button onclick="prevImage()">Previous</button>
+        <button onclick="nextImage()">Next</button>
+    </div>
+
+    <!-- Audio -->
+    <audio id="rickSound" src="https://www.myinstants.com/media/sounds/rick-and-morty-wubba-lubba-dub-dub.mp3"></audio>
+
+    <script>
+        const images = [
+            "https://upload.wikimedia.org/wikipedia/en/c/c1/Rick_and_Morty_season_4.jpg",
+            "https://upload.wikimedia.org/wikipedia/en/b/b1/Rick_and_Morty_character_poster.jpg",
+            "https://upload.wikimedia.org/wikipedia/en/8/8d/Rick_and_Morty_season_5_poster.jpg"
+        ];
+
+        let currentIndex = 0;
+        const imgElement = document.getElementById('slideImage');
+        const sound = document.getElementById('rickSound');
+
+        function showImage(index) {
+            imgElement.classList.remove('show'); // Hide previous image
+            setTimeout(() => {
+                imgElement.src = images[index];
+                imgElement.classList.add('show'); // Fade-in new image
+                sound.currentTime = 0;
+                sound.play();
+            }, 200);
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            showImage(currentIndex);
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            showImage(currentIndex);
+        }
+
+        // Initialize first image
+        showImage(currentIndex);
+    </script>
+</body>
+</html>
